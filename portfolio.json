@@ -1,0 +1,42 @@
+{
+  "name": "Faisal Nur Hidayat",
+  "role": "MAD Lab Manager",
+  "headline": "School systems that work better.",
+  "intro": "I work across academic innovation and IT support. I improve reporting workflows, build practical tools with school teams, and keep the systems people rely on running.",
+  "achievement": {
+    "title": "Rapid, local-first internal systems",
+    "description": "MAD Labs expanded from technical support into internal product development. We built and deployed school-ready tools including ProofPoint, EXIMA, the MTSS Dashboard, and MWS Guide, with an emphasis on reliability, data privacy, and sustainable operating costs.",
+    "metrics": [
+      { "value": "6+", "label": "Cross-unit projects developed" },
+      { "value": "< 3 weeks", "label": "From idea to pilot" },
+      { "value": "99.9%", "label": "Core systems reliability" },
+      { "value": "Rp5M/mo", "label": "Saved through local-first deployment" }
+    ]
+  },
+  "projects": [
+    { "title": "ProofPoint", "category": "Local-first systems", "access": "Internal", "description": "One of the school-ready tools built and deployed as part of the MAD Labs local-first initiative." },
+    { "title": "EXIMA", "category": "Local-first systems", "access": "Internal", "description": "A school-ready system delivered as part of the same internal product development effort." },
+    { "title": "MTSS Dashboard", "category": "Student support", "access": "Internal", "description": "A dashboard for the school's Multi-Tiered System of Supports." },
+    { "title": "MWS Guide", "category": "School resources", "access": "Internal", "description": "Part of the first wave of school-ready systems delivered by MAD Labs." },
+    { "title": "Facilities Service & Maintenance", "category": "Operations", "access": "Internal", "description": "A Slack-based service and maintenance workflow for school facilities." },
+    { "title": "Report Assistant", "category": "Academic reporting", "access": "Internal", "description": "Part of the MWS suite of tools for preparing and managing school reports." }
+  ],
+  "toolbox": ["MWS Slack Bot", "Self Report IDP Dashboard", "Emotional Check-in Dashboard", "ChatGPT Login Code Generator", "Drive File Duplicator and Sharer", "Daily Emotional Check-in", "Reading Buddy", "Tech-Scans Dashboard", "Slides to PDF", "Slides Generator", "Report Progress Tracker", "Slides Batch Editor", "Report Auditor", "Ticket Scanner", "New IT Assets Database"],
+  "progress": {
+    "period": "June 2026 portfolio snapshot",
+    "summary": "School improvement work across future-ready environments, sustainable systems, and student experience.",
+    "counts": [
+      { "value": "26", "label": "Tracked" },
+      { "value": "6", "label": "Achieved" },
+      { "value": "13", "label": "Ongoing" },
+      { "value": "7", "label": "Not started" }
+    ]
+  },
+  "credentials": [
+    { "title": "Gemini Certified Educator", "issuer": "Google for Education", "date": "February 2026" },
+    { "title": "Google Certified Educator · Level 2", "issuer": "Google for Education", "date": "February 2026" },
+    { "title": "Google Certified Educator · Level 1", "issuer": "Google for Education", "date": "2025" },
+    { "title": "Spec-Driven Development dengan Kiro", "issuer": "Dicoding Academy", "date": "April 2026" }
+  ],
+  "archiveUrl": "https://sites.google.com/millennia21.id/fnhs-porto-june-2026/home"
+}
