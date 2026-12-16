@@ -1,39 +1,23 @@
 {
   "name": "Faisal Nur Hidayat",
   "role": "Deputy GM & MAD Labs Manager",
-  "headline": "Improving school operations and the systems behind them.",
-  "intro": "I serve as Deputy GM while continuing to lead MAD Labs. My work spans school operations and staff support, alongside the systems our teams use every day.",
-  "leadership": [
-    { "title": "Self-managed payroll", "status": "Proposal", "description": "Bring payroll processing in-house to shorten processing cycles and resolve issues faster as the school grows.", "next": "Review team handoffs and approval responsibilities with the teams involved, then draft the proposal." },
-    { "title": "Dedicated lactation room", "status": "Proposal", "description": "Provide a dedicated space for staff who need to express milk during the workday.", "next": "Assess suitable locations, review requirements, and estimate the budget." }
-  ],
+  "headline": "What we delivered in Semester 1",
+  "intro": "I took on the Deputy GM role this year while continuing to lead MAD Labs. Here’s what our team delivered in the first semester of 2026–2027.",
   "achievement": {
     "title": "One gateway for school apps",
     "description": "MWS Hub gives staff one place to find and sign in to the apps they use. CentralDB lets those apps share a common source of user records, so teams no longer have to migrate records manually into each new app."
   },
   "projects": [
-    { "title": "New school website", "category": "Beta", "access": "Internal", "description": "MAD Labs completed the beta in three months after taking over the project. Content and launch preparations are still underway." },
-    { "title": "ProofPoint", "category": "Local-first systems", "access": "Internal", "description": "One of the school-ready tools built and deployed as part of the MAD Labs local-first initiative." },
-    { "title": "EXIMA", "category": "Local-first systems", "access": "Internal", "description": "A school-ready system delivered as part of the same internal product development effort." },
-    { "title": "MTSS Dashboard", "category": "Student support", "access": "Internal", "description": "A dashboard for the school's Multi-Tiered System of Supports." },
-    { "title": "MWS Guide", "category": "School resources", "access": "Internal", "description": "Part of the first wave of school-ready systems delivered by MAD Labs." },
-    { "title": "Facilities Service & Maintenance", "category": "Operations", "access": "Internal", "description": "A Slack-based service and maintenance workflow for school facilities." },
-    { "title": "Report Assistant", "category": "Academic reporting", "access": "Internal", "description": "Part of the MWS suite of tools for preparing and managing school reports." }
+    { "title": "New school website", "category": "Website beta", "access": "Internal", "description": "MAD Labs took over the project and delivered a working beta in three months." },
+    { "title": "ProofPoint", "category": "Performance appraisals", "access": "Internal", "description": "We integrated observation tools into ProofPoint in response to feedback about capturing observations during the semester." }
   ],
-  "toolbox": ["MWS Slack Bot", "Self Report IDP Dashboard", "Emotional Check-in Dashboard", "ChatGPT Login Code Generator", "Drive File Duplicator and Sharer", "Daily Emotional Check-in", "Reading Buddy", "Tech-Scans Dashboard", "Slides to PDF", "Slides Generator", "Report Progress Tracker", "Slides Batch Editor", "Report Auditor", "Ticket Scanner", "New IT Assets Database"],
   "progress": {
     "period": "2026–2027 · Semester 1",
-    "summary": "MAD Labs exceeded its app development target. Service uptime and 48-hour support resolution fell short of their targets and remain priorities for Semester 2.",
+    "summary": "MAD Labs exceeded its app development target. Service uptime and support requests resolved within 48 hours both fell short of their targets.",
     "counts": [
       { "value": "16", "label": "Apps developed or updated" },
       { "value": "10", "label": "Semester target" }
     ]
   },
-  "credentials": [
-    { "title": "Gemini Certified Educator", "issuer": "Google for Education", "date": "February 2026" },
-    { "title": "Google Certified Educator · Level 2", "issuer": "Google for Education", "date": "February 2026" },
-    { "title": "Google Certified Educator · Level 1", "issuer": "Google for Education", "date": "2025" },
-    { "title": "Spec-Driven Development dengan Kiro", "issuer": "Dicoding Academy", "date": "April 2026" }
-  ],
   "archiveUrl": "https://sites.google.com/millennia21.id/fnhs-porto-june-2026/home"
 }

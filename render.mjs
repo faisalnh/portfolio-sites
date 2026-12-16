@@ -14,10 +14,7 @@ function metrics(items) {
 }
 
 export function renderPortfolio(content) {
-  const { name, role, headline, intro, leadership = [], achievement, projects, toolbox, progress, credentials, archiveUrl, portrait } = content;
-  const firstWorkSection = leadership.length ? 'leadership' : 'work';
-  const sectionOffset = Number(leadership.length > 0);
-  const sectionNumber = number => String(number + sectionOffset).padStart(2, '0');
+  const { name, role, headline, intro, achievement, projects, progress, archiveUrl, portrait } = content;
   return `<!doctype html>
 <html lang="en" data-theme="terminal">
 <head>
@@ -50,7 +47,7 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
     <div class="terminal-title" aria-hidden="true">[ portfolio :: ~/faisal ]</div>
     <header class="topbar">
       <a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> ${escape(name)}</a>
-      <nav aria-label="Portfolio">${leadership.length ? '<a href="#leadership">Leadership</a>' : ''}<a href="#work">Work</a><a href="#progress">Impact</a><a href="#learning">Learning</a></nav>
+      <nav aria-label="Portfolio"><a href="#work">Work</a><a href="#progress">Impact</a></nav>
     </header>
     <main>
       <p class="command" id="terminal-complete" tabindex="-1" hidden><span>$</span> cat ./portfolio.txt <span>— all sections</span></p>
@@ -61,29 +58,18 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
           </div>
           <p class="eyebrow">${escape(name)} / ${escape(role)}</p>
           <h1 id="headline">${escape(headline)}</h1><p class="intro">${escape(intro)}</p>
-          <a class="button" href="#${firstWorkSection}">Explore the work <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
         </div>
       </section>
-      ${leadership.length ? `<section class="section" id="leadership" aria-labelledby="leadership-title" data-terminal-step>
-        <p class="command" aria-hidden="true"><span>$</span> cat ./leadership.md</p>
-        <p class="eyebrow">01 / Deputy GM</p><h2 id="leadership-title">School operations and staff support</h2>
-        <div class="project-grid">${leadership.map(({ title, status, description, next }) => `
-          <article class="project">
-            <p class="project-meta">${escape(status)}</p>
-            <h3>${escape(title)}</h3><p>${escape(description)}</p>
-            <p>Next: ${escape(next)}</p>
-          </article>`).join('')}
-        </div>
-      </section>` : ''}
       <section class="feature" aria-labelledby="feature-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> cat ./achievement.md</p>
-        <p class="eyebrow">${sectionNumber(1)} / MAD Labs · Featured achievement</p>
+        <p class="eyebrow">01 / MAD Labs · Featured achievement</p>
         <h2 id="feature-title">${escape(achievement.title)}</h2>
         <p class="measure">${escape(achievement.description)}</p>${achievement.metrics?.length ? metrics(achievement.metrics) : ''}
       </section>
       <section class="section" id="work" aria-labelledby="work-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> ls ./projects</p>
-        <p class="eyebrow">${sectionNumber(2)} / MAD Labs · Projects</p><h2 id="work-title">Selected work</h2>
+        <p class="eyebrow">02 / MAD Labs · Projects</p><h2 id="work-title">Semester 1 deliveries</h2>
         <div class="project-grid">${projects.map((project, index) => `
           <article class="project">
             <p class="project-meta"><span aria-hidden="true">[${String(index + 1).padStart(2, '0')}] </span>${escape(project.category)}</p>
@@ -91,21 +77,10 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
             <div class="project-access">${project.access === 'Public' ? httpsLink(project.url, 'Visit project') : 'Internal tool'}</div>
           </article>`).join('')}
         </div>
-        <details><summary>More from the MWS App Launchpad</summary>
-          <p>Additional school tools from the original portfolio.</p>
-          <ul class="toolbox">${toolbox.map(title => `<li>${escape(title)}</li>`).join('')}</ul>
-        </details>
       </section>
       <section class="section progress" id="progress" aria-labelledby="progress-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> cat ./impact.log</p>
-        <p class="eyebrow">${sectionNumber(3)} / Impact · ${escape(progress.period)}</p><h2 id="progress-title">MAD Labs semester scorecard</h2><p>${escape(progress.summary)}</p>${metrics(progress.counts)}
-      </section>
-      <section class="section" id="learning" aria-labelledby="learning-title" data-terminal-step>
-        <p class="command" aria-hidden="true"><span>$</span> ls ./certifications</p>
-        <p class="eyebrow">${sectionNumber(4)} / Professional learning</p><h2 id="learning-title">Training &amp; certifications</h2>
-        <ul class="credentials">${credentials.map(({ title, issuer, date }) => `
-          <li><div><h3>${escape(title)}</h3><p>${escape(issuer)}</p></div><span>${escape(date)}</span></li>`).join('')}
-        </ul>
+        <p class="eyebrow">03 / Impact · ${escape(progress.period)}</p><h2 id="progress-title">MAD Labs semester scorecard</h2><p>${escape(progress.summary)}</p>${metrics(progress.counts)}
       </section>
       <div id="terminal-controls" hidden>
         <p id="terminal-status" role="status" aria-atomic="true"></p>

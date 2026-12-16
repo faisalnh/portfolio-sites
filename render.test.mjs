@@ -12,10 +12,11 @@ async function render(overrides = {}) {
 test('renders Terminal UI without a theme picker', async () => {
   const html = await render();
   assert.match(html, /<html lang="en" data-theme="terminal">/);
-  for (const text of ['Faisal Nur Hidayat', 'MTSS Dashboard', 'ProofPoint', 'Gemini Certified Educator']) {
+  for (const text of ['Faisal Nur Hidayat', 'MWS Hub', 'CentralDB', 'ProofPoint', 'New school website']) {
     assert.ok(html.includes(text), `missing ${text}`);
   }
   assert.doesNotMatch(html, /<select\b|theme-picker/);
+  assert.doesNotMatch(html, /self-managed payroll|lactation room|Semester 2|MWS App Launchpad/i);
 });
 
 test('ignores previous theme settings', async () => {
@@ -36,7 +37,7 @@ test('keeps the portrait, tour, and full portfolio inside the CRT screen', async
   assert.ok(screen, 'expected the CRT screen and a separate monitor control panel');
   assert.match(screen[1], /class="terminal-portrait"/);
   assert.match(screen[1], /id="terminal-next"/);
-  assert.equal((screen[1].match(/data-terminal-step/g) ?? []).length, 6);
+  assert.equal((screen[1].match(/data-terminal-step/g) ?? []).length, 4);
 });
 
 test('provides a DOS boot screen before the portfolio without blocking the no-script view', async () => {
@@ -62,10 +63,10 @@ test('gives dense ASCII output part of the reveal without delaying the remaining
   assert.equal(outputWeight(300, false), 300);
 });
 
-test('provides six ordered terminal steps and an initially hidden Next control', async () => {
+test('provides four ordered terminal steps and an initially hidden Next control', async () => {
   const html = await render();
   const stages = [...html.matchAll(/<section\b[^>]*aria-labelledby="([^"]+)"[^>]*data-terminal-step/g)];
-  assert.deepEqual(stages.map(stage => stage[1]), ['headline', 'leadership-title', 'feature-title', 'work-title', 'progress-title', 'learning-title']);
+  assert.deepEqual(stages.map(stage => stage[1]), ['headline', 'feature-title', 'work-title', 'progress-title']);
   assert.match(html, /<p class="command" id="terminal-next-line" hidden>/);
   assert.match(html, /<button type="button" id="terminal-next">Next<\/button>/);
   assert.doesNotMatch(html, /Skip typing|terminal-skip/);

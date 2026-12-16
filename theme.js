@@ -74,7 +74,6 @@ function initGuide() {
       step += 1;
       renderGuide();
       if (step === steps.length) {
-        document.querySelector('#work details').open = true;
         complete.focus({ preventScroll: true });
         screen.scrollTop = 0;
         return;
