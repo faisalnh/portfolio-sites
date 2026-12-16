@@ -1,19 +1,18 @@
 {
   "name": "Faisal Nur Hidayat",
-  "role": "MAD Lab Manager",
-  "headline": "School systems that work better.",
-  "intro": "I work across academic innovation and IT support. I improve reporting workflows, build practical tools with school teams, and keep the systems people rely on running.",
+  "role": "Deputy GM & MAD Labs Manager",
+  "headline": "Improving school operations and the systems behind them.",
+  "intro": "I serve as Deputy GM while continuing to lead MAD Labs. My work spans school operations and staff support, alongside the systems our teams use every day.",
+  "leadership": [
+    { "title": "Self-managed payroll", "status": "Proposal", "description": "Bring payroll processing in-house to shorten processing cycles and resolve issues faster as the school grows.", "next": "Review team handoffs and approval responsibilities with the teams involved, then draft the proposal." },
+    { "title": "Dedicated lactation room", "status": "Proposal", "description": "Provide a dedicated space for staff who need to express milk during the workday.", "next": "Assess suitable locations, review requirements, and estimate the budget." }
+  ],
   "achievement": {
-    "title": "Rapid, local-first internal systems",
-    "description": "MAD Labs expanded from technical support into internal product development. We built and deployed school-ready tools including ProofPoint, EXIMA, the MTSS Dashboard, and MWS Guide, with an emphasis on reliability, data privacy, and sustainable operating costs.",
-    "metrics": [
-      { "value": "6+", "label": "Cross-unit projects developed" },
-      { "value": "< 3 weeks", "label": "From idea to pilot" },
-      { "value": "99.9%", "label": "Core systems reliability" },
-      { "value": "Rp5M/mo", "label": "Saved through local-first deployment" }
-    ]
+    "title": "One gateway for school apps",
+    "description": "MWS Hub gives staff one place to find and sign in to the apps they use. CentralDB lets those apps share a common source of user records, so teams no longer have to migrate records manually into each new app."
   },
   "projects": [
+    { "title": "New school website", "category": "Beta", "access": "Internal", "description": "MAD Labs completed the beta in three months after taking over the project. Content and launch preparations are still underway." },
     { "title": "ProofPoint", "category": "Local-first systems", "access": "Internal", "description": "One of the school-ready tools built and deployed as part of the MAD Labs local-first initiative." },
     { "title": "EXIMA", "category": "Local-first systems", "access": "Internal", "description": "A school-ready system delivered as part of the same internal product development effort." },
     { "title": "MTSS Dashboard", "category": "Student support", "access": "Internal", "description": "A dashboard for the school's Multi-Tiered System of Supports." },
@@ -23,13 +22,11 @@
   ],
   "toolbox": ["MWS Slack Bot", "Self Report IDP Dashboard", "Emotional Check-in Dashboard", "ChatGPT Login Code Generator", "Drive File Duplicator and Sharer", "Daily Emotional Check-in", "Reading Buddy", "Tech-Scans Dashboard", "Slides to PDF", "Slides Generator", "Report Progress Tracker", "Slides Batch Editor", "Report Auditor", "Ticket Scanner", "New IT Assets Database"],
   "progress": {
-    "period": "June 2026 portfolio snapshot",
-    "summary": "School improvement work across future-ready environments, sustainable systems, and student experience.",
+    "period": "2026–2027 · Semester 1",
+    "summary": "MAD Labs exceeded its app development target. Service uptime and 48-hour support resolution fell short of their targets and remain priorities for Semester 2.",
     "counts": [
-      { "value": "26", "label": "Tracked" },
-      { "value": "6", "label": "Achieved" },
-      { "value": "13", "label": "Ongoing" },
-      { "value": "7", "label": "Not started" }
+      { "value": "16", "label": "Apps developed or updated" },
+      { "value": "10", "label": "Semester target" }
     ]
   },
   "credentials": [
