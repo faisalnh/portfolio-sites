@@ -14,7 +14,7 @@ function metrics(items) {
 }
 
 export function renderPortfolio(content) {
-  const { name, role, headline, intro, achievement, projects, progress, archiveUrl, portrait } = content;
+  const { name, role, headline, intro, achievement, projects, progress, training, archiveUrl, portrait } = content;
   return `<!doctype html>
 <html lang="en" data-theme="terminal">
 <head>
@@ -47,7 +47,7 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
     <div class="terminal-title" aria-hidden="true">[ portfolio :: ~/faisal ]</div>
     <header class="topbar">
       <a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> ${escape(name)}</a>
-      <nav aria-label="Portfolio"><a href="#work">Work</a><a href="#progress">Impact</a></nav>
+      <nav aria-label="Portfolio"><a href="#work">Work</a><a href="#progress">Impact</a>${training ? '<a href="#learning">Training</a>' : ''}</nav>
     </header>
     <main>
       <p class="command" id="terminal-complete" tabindex="-1" hidden><span>$</span> cat ./portfolio.txt <span>— all sections</span></p>
@@ -82,6 +82,17 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
         <p class="command" aria-hidden="true"><span>$</span> cat ./impact.log</p>
         <p class="eyebrow">03 / Impact · ${escape(progress.period)}</p><h2 id="progress-title">MAD Labs semester scorecard</h2><p>${escape(progress.summary)}</p>${metrics(progress.counts)}
       </section>
+      ${training ? `<section class="section" id="learning" aria-labelledby="learning-title" data-terminal-step>
+        <p class="command" aria-hidden="true"><span>$</span> ls ./certifications</p>
+        <p class="eyebrow">04 / Professional learning</p><h2 id="learning-title">Training &amp; Certifications</h2>
+        <article class="project">
+          <p class="project-meta">${escape(training.cohort)}</p>
+          <h3>${escape(training.title)}</h3>
+          <p>${escape(training.description)}</p>
+          <p>${escape(training.followUp)}</p>
+          <p class="project-access"><a href="./${encodeURIComponent(training.certificate)}" target="_blank" rel="noopener noreferrer">View certificate (opens in a new tab)</a></p>
+        </article>
+      </section>` : ''}
       <div id="terminal-controls" hidden>
         <p id="terminal-status" role="status" aria-atomic="true"></p>
         <p class="command" id="terminal-next-line" hidden><span aria-hidden="true">$</span> <button type="button" id="terminal-next">Next</button></p>

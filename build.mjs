@@ -12,3 +12,7 @@ await Promise.all([
   copyFile(local('typing.mjs'), local('dist/typing.mjs')),
   copyFile(local('crt.mjs'), local('dist/crt.mjs')),
 ]);
+if (content.training) {
+  const { certificate } = content.training;
+  await copyFile(local(certificate), local(`dist/${certificate}`));
+}

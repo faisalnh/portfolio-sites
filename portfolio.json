@@ -19,5 +19,12 @@
       { "value": "10", "label": "Semester target" }
     ]
   },
+  "training": {
+    "title": "Google for Education Certified Innovator",
+    "cohort": "VIA26 · Virtual Innovator Program",
+    "description": "I was accepted into Google’s Virtual Innovator Program (VIA26). The training sessions ran every Wednesday from 8:00 to 10:00 a.m., from 7 October to 11 November 2026.",
+    "followUp": "The training is followed by a one-year accelerator to help me turn my idea into an education product.",
+    "certificate": "google-certified-innovator.png"
+  },
   "archiveUrl": "https://sites.google.com/millennia21.id/fnhs-porto-june-2026/home"
 }

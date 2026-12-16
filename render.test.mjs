@@ -37,7 +37,7 @@ test('keeps the portrait, tour, and full portfolio inside the CRT screen', async
   assert.ok(screen, 'expected the CRT screen and a separate monitor control panel');
   assert.match(screen[1], /class="terminal-portrait"/);
   assert.match(screen[1], /id="terminal-next"/);
-  assert.equal((screen[1].match(/data-terminal-step/g) ?? []).length, 4);
+  assert.equal((screen[1].match(/data-terminal-step/g) ?? []).length, 5);
 });
 
 test('provides a DOS boot screen before the portfolio without blocking the no-script view', async () => {
@@ -63,15 +63,21 @@ test('gives dense ASCII output part of the reveal without delaying the remaining
   assert.equal(outputWeight(300, false), 300);
 });
 
-test('provides four ordered terminal steps and an initially hidden Next control', async () => {
+test('provides five ordered terminal steps and an initially hidden Next control', async () => {
   const html = await render();
   const stages = [...html.matchAll(/<section\b[^>]*aria-labelledby="([^"]+)"[^>]*data-terminal-step/g)];
-  assert.deepEqual(stages.map(stage => stage[1]), ['headline', 'feature-title', 'work-title', 'progress-title']);
+  assert.deepEqual(stages.map(stage => stage[1]), ['headline', 'feature-title', 'work-title', 'progress-title', 'learning-title']);
   assert.match(html, /<p class="command" id="terminal-next-line" hidden>/);
   assert.match(html, /<button type="button" id="terminal-next">Next<\/button>/);
   assert.doesNotMatch(html, /Skip typing|terminal-skip/);
   assert.match(html, /id="terminal-controls"[^>]*\bhidden\b/);
   assert.ok(stages.every(([markup]) => !markup.includes('hidden')), 'all content stays visible without JavaScript');
+});
+
+test('links to the Innovator certificate in a new tab without embedding it', async () => {
+  const html = await render();
+  assert.match(html, /<a href="\.\/google-certified-innovator\.png" target="_blank" rel="noopener noreferrer">View certificate \(opens in a new tab\)<\/a>/);
+  assert.doesNotMatch(html, /<(?:img|iframe)\b[^>]*google-certified-innovator/);
 });
 
 test('paces output by section length and includes the last character at five seconds', async () => {
