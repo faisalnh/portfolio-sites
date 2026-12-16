@@ -16,7 +16,7 @@ body {
   margin: 0;
   padding: clamp(.5rem, 3vmin, 2rem);
   overflow: hidden;
-  background: #161818;
+  background: #000;
   color: var(--ink);
   font: 1rem/1.6 ui-monospace, Menlo, Consolas, monospace;
 }
