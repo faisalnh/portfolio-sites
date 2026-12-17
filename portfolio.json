@@ -9,7 +9,8 @@
   },
   "achievement": {
     "title": "CentralDB and MWS Hub",
-    "description": "CentralDB is the shared user database for all apps developed by MAD Labs. MWS Hub is the single sign-on (SSO) portal where staff can find and access those apps. I was responsible for planning and quality assurance for both.",
+    "description": "CentralDB is the shared user database for all apps developed by MAD Labs. MWS Hub is the single sign-on (SSO) portal where staff can find and access those apps.",
+    "contribution": "I was responsible for planning and quality assurance for both projects.",
     "repositories": [
       { "label": "CentralDB repository", "url": "https://github.com/MWS-MAD-Labs/mws-central-database-user" },
       { "label": "MWS Hub repository", "url": "https://github.com/MWS-MAD-Labs/mws-hub" }
@@ -17,7 +18,7 @@
   },
   "projects": [
     { "title": "New school website", "category": "Website beta", "access": "Public", "url": "https://beta.millenniaws.sch.id/", "description": "MAD Labs took over the project and delivered a working beta in three months." },
-    { "title": "ProofPoint", "category": "Performance appraisals", "access": "Internal", "description": "We integrated observation tools into ProofPoint in response to feedback about capturing observations during the semester." }
+    { "title": "ProofPoint", "category": "Quality improvement · Mid-semester feedback", "access": "Internal", "description": "Following RAPIM feedback, MAD Labs added observation tools to ProofPoint to support mid-semester feedback.", "evidence": { "label": "Open ProofPoint", "url": "https://prof.millenniaws.sch.id/" } }
   ],
   "progress": {
     "period": "2026–2027 · Semester 1",
@@ -28,11 +29,6 @@
       { "value": "10", "label": "Semester target" }
     ]
   },
-  "leadership": [
-    { "title": "Planning and quality assurance", "description": "I was responsible for planning and quality assurance for CentralDB and MWS Hub. Together, they gave staff one place to find and sign in to MAD Labs apps." },
-    { "title": "Team delivery: school website", "description": "MAD Labs took over the website project and delivered a working beta in three months." },
-    { "title": "Quality improvement: mid-semester feedback", "description": "Following RAPIM feedback, MAD Labs integrated observation tools into ProofPoint to support feedback during the semester.", "link": { "label": "Open ProofPoint", "url": "https://prof.millenniaws.sch.id/" } }
-  ],
   "training": {
     "title": "Google for Education Certified Innovator",
     "cohort": "VIA26 · Virtual Innovator Program",

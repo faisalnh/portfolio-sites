@@ -14,7 +14,7 @@ function metrics(items) {
 }
 
 export function renderPortfolio(content) {
-  const { name, role, headline, intro, focus, strategy, achievement, projects, progress, leadership, training, appreciation, archiveUrl, portrait } = content;
+  const { name, role, headline, intro, focus, strategy, achievement, projects, progress, training, appreciation, archiveUrl, portrait } = content;
   return `<!doctype html>
 <html lang="en" data-theme="terminal">
 <head>
@@ -49,7 +49,7 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
       <a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> ${escape(name)}</a>
       <nav aria-label="Portfolio">
         <a href="#strategy">Strategic Plan</a><a href="#progress">Performance &amp; Achievements</a>
-        <a href="#leadership">Activities &amp; Leadership</a>${training ? '<a href="#learning">Professional Development</a>' : ''}
+        ${training ? '<a href="#learning">Professional Development</a>' : ''}
         <a href="#appreciation">Appreciation</a>
       </nav>
     </header>
@@ -81,6 +81,7 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
           <p class="project-meta">Featured achievement</p>
           <h3>${escape(achievement.title)}</h3>
           <p class="measure">${escape(achievement.description)}</p>${achievement.metrics?.length ? metrics(achievement.metrics) : ''}
+          ${achievement.contribution ? `<p><strong>My contribution:</strong> ${escape(achievement.contribution)}</p>` : ''}
           ${achievement.repositories?.map(({ url, label }) => `<p>${httpsLink(url, label)}</p>`).join('') ?? ''}
         </article>
         <div class="project-grid" id="work"><h3>Semester 1 deliveries</h3>${projects.map((project, index) => `
@@ -88,19 +89,13 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
             <p class="project-meta"><span aria-hidden="true">[${String(index + 1).padStart(2, '0')}] </span>${escape(project.category)}</p>
             <h4>${escape(project.title)}</h4><p>${escape(project.description ?? '')}</p>
             <div class="project-access">${project.access === 'Public' ? httpsLink(project.url, 'Visit project') : 'Internal tool'}</div>
+            ${project.evidence ? `<p>${httpsLink(project.evidence.url, project.evidence.label)}</p>` : ''}
           </article>`).join('')}
-        </div>
-      </section>
-      <section class="section" id="leadership" aria-labelledby="leadership-title" data-terminal-step>
-        <p class="command" aria-hidden="true"><span>$</span> cat ./leadership.log</p>
-        <h2 id="leadership-title">03 / Activities &amp; Leadership</h2>
-        <div class="project-grid">${leadership.map(({ title, description, link }) => `
-          <article class="project"><h3>${escape(title)}</h3><p>${escape(description)}</p>${link ? `<p>${httpsLink(link.url, link.label)}</p>` : ''}</article>`).join('')}
         </div>
       </section>
       ${training ? `<section class="section" id="learning" aria-labelledby="learning-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> ls ./certifications</p>
-        <h2 id="learning-title">04 / Professional Development</h2>
+        <h2 id="learning-title">03 / Professional Development</h2>
         <p class="eyebrow">Training &amp; Certifications</p>
         <article class="project">
           <p class="project-meta">${escape(training.cohort)}</p>
@@ -118,7 +113,7 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
       </section>` : ''}
       <section class="section" id="appreciation" aria-labelledby="appreciation-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> cat ./appreciation.log</p>
-        <h2 id="appreciation-title">05 / Appreciation</h2>
+        <h2 id="appreciation-title">04 / Appreciation</h2>
         <p>${escape(appreciation)}</p>
       </section>
     <div id="terminal-controls" hidden>

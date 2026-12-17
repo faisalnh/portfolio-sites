@@ -37,7 +37,7 @@ test('keeps the portrait, tour, and full portfolio inside the CRT screen', async
   assert.ok(screen, 'expected the CRT screen and a separate monitor control panel');
   assert.match(screen[1], /class="terminal-portrait"/);
   assert.match(screen[1], /id="terminal-next"/);
-  assert.equal((screen[1].match(/data-terminal-step/g) ?? []).length, 6);
+  assert.equal((screen[1].match(/data-terminal-step/g) ?? []).length, 5);
 });
 
 test('provides a DOS boot screen before the portfolio without blocking the no-script view', async () => {
@@ -63,13 +63,13 @@ test('gives dense ASCII output part of the reveal without delaying the remaining
   assert.equal(outputWeight(300, false), 300);
 });
 
-test('provides six ordered terminal steps and an initially hidden Next control', async () => {
+test('provides five ordered terminal steps and an initially hidden Next control', async () => {
   const html = await render();
   const stages = [...html.matchAll(/<section\b[^>]*aria-labelledby="([^"]+)"[^>]*data-terminal-step/g)];
-  assert.deepEqual(stages.map(stage => stage[1]), ['headline', 'strategy-title', 'progress-title', 'leadership-title', 'learning-title', 'appreciation-title']);
+  assert.deepEqual(stages.map(stage => stage[1]), ['headline', 'strategy-title', 'progress-title', 'learning-title', 'appreciation-title']);
   const menu = html.match(/<nav aria-label="Portfolio">([\s\S]*?)<\/nav>/)[1];
   const destinations = [...menu.matchAll(/href="#([^"]+)"/g)].map(link => link[1]);
-  assert.deepEqual(destinations, ['strategy', 'progress', 'leadership', 'learning', 'appreciation']);
+  assert.deepEqual(destinations, ['strategy', 'progress', 'learning', 'appreciation']);
   for (const id of destinations) assert.ok(html.includes(`id="${id}"`));
   assert.match(html, /<p class="command" id="terminal-next-line" hidden>/);
   assert.match(html, /<button type="button" id="terminal-next">Next<\/button>/);
