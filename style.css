@@ -83,6 +83,7 @@ a, #terminal-next { text-decoration: underline; text-underline-offset: .22em; }
 nav { display: flex; flex-wrap: wrap; gap: 2ch; }
 .terminal-title, #terminal-status { color: var(--muted); }
 .hero { padding-block: 2lh 1lh; }
+.hero-focus { margin-top: 1lh; }
 .button { display: inline-block; margin-top: 1lh; }
 .portrait-frame { max-width: 28rem; margin-block: 1lh; overflow-x: auto; container-type: inline-size; }
 .terminal-portrait { margin: 0; font: clamp(6px, 2.5cqi, 11px)/1 ui-monospace, Menlo, Consolas, monospace; white-space: pre; text-shadow: 0 0 1px #f0f3f544; }

@@ -14,7 +14,7 @@ function metrics(items) {
 }
 
 export function renderPortfolio(content) {
-  const { name, role, headline, intro, achievement, projects, progress, training, archiveUrl, portrait } = content;
+  const { name, role, headline, intro, focus, achievement, projects, progress, training, archiveUrl, portrait } = content;
   return `<!doctype html>
 <html lang="en" data-theme="terminal">
 <head>
@@ -58,6 +58,7 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
           </div>
           <p class="eyebrow">${escape(name)} / ${escape(role)}</p>
           <h1 id="headline">${escape(headline)}</h1><p class="intro">${escape(intro)}</p>
+          ${focus ? `<h2 class="hero-focus">My Focus</h2><p>${escape(focus)}</p>` : ''}
           <a class="button" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
         </div>
       </section>
