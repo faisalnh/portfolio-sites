@@ -5,8 +5,12 @@
   "intro": "I took on the Deputy GM role this year while continuing to lead MAD Labs. Here’s what our team delivered in the first semester of 2026–2027.",
   "focus": "As MAD Labs Manager, I’m curious about how digital tools can solve practical problems for our school. As Deputy GM, I’m learning how to lead and support people and build a culture where teams can do their best work.",
   "achievement": {
-    "title": "One gateway for school apps",
-    "description": "MWS Hub gives staff one place to find and sign in to the apps they use. CentralDB lets those apps share a common source of user records, so teams no longer have to migrate records manually into each new app."
+    "title": "CentralDB and MWS Hub",
+    "description": "CentralDB is the shared user database for all apps developed by MAD Labs. MWS Hub is the single sign-on (SSO) portal where staff can find and access those apps. I was responsible for planning and quality assurance for both.",
+    "repositories": [
+      { "label": "CentralDB repository", "url": "https://github.com/MWS-MAD-Labs/mws-central-database-user" },
+      { "label": "MWS Hub repository", "url": "https://github.com/MWS-MAD-Labs/mws-hub" }
+    ]
   },
   "projects": [
     { "title": "New school website", "category": "Website beta", "access": "Internal", "description": "MAD Labs took over the project and delivered a working beta in three months." },

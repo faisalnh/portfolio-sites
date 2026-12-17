@@ -67,6 +67,7 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
         <p class="eyebrow">01 / MAD Labs · Featured achievement</p>
         <h2 id="feature-title">${escape(achievement.title)}</h2>
         <p class="measure">${escape(achievement.description)}</p>${achievement.metrics?.length ? metrics(achievement.metrics) : ''}
+        ${achievement.repositories?.map(({ url, label }) => `<p>${httpsLink(url, label)}</p>`).join('') ?? ''}
       </section>
       <section class="section" id="work" aria-labelledby="work-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> ls ./projects</p>
