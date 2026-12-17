@@ -14,7 +14,7 @@ function metrics(items) {
 }
 
 export function renderPortfolio(content) {
-  const { name, role, headline, intro, focus, achievement, projects, progress, training, archiveUrl, portrait } = content;
+  const { name, role, headline, intro, focus, strategy, achievement, projects, progress, leadership, training, appreciation, archiveUrl, portrait } = content;
   return `<!doctype html>
 <html lang="en" data-theme="terminal">
 <head>
@@ -47,7 +47,11 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
     <div class="terminal-title" aria-hidden="true">[ portfolio :: ~/faisal ]</div>
     <header class="topbar">
       <a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> ${escape(name)}</a>
-      <nav aria-label="Portfolio"><a href="#work">Work</a><a href="#progress">Impact</a>${training ? '<a href="#learning">Training</a>' : ''}</nav>
+      <nav aria-label="Portfolio">
+        <a href="#strategy">Strategic Plan</a><a href="#progress">Performance &amp; Achievements</a>
+        <a href="#leadership">Activities &amp; Leadership</a>${training ? '<a href="#learning">Professional Development</a>' : ''}
+        <a href="#appreciation">Appreciation</a>
+      </nav>
     </header>
     <main>
       <p class="command" id="terminal-complete" tabindex="-1" hidden><span>$</span> cat ./portfolio.txt <span>— all sections</span></p>
@@ -62,31 +66,44 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
           <a class="button" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
         </div>
       </section>
-      <section class="feature" aria-labelledby="feature-title" data-terminal-step>
-        <p class="command" aria-hidden="true"><span>$</span> cat ./achievement.md</p>
-        <p class="eyebrow">01 / MAD Labs · Featured achievement</p>
-        <h2 id="feature-title">${escape(achievement.title)}</h2>
-        <p class="measure">${escape(achievement.description)}</p>${achievement.metrics?.length ? metrics(achievement.metrics) : ''}
-        ${achievement.repositories?.map(({ url, label }) => `<p>${httpsLink(url, label)}</p>`).join('') ?? ''}
+      <section class="section" id="strategy" aria-labelledby="strategy-title" data-terminal-step>
+        <p class="command" aria-hidden="true"><span>$</span> cat ./strategy.md</p>
+        <h2 id="strategy-title">01 / Strategic Plan</h2>
+        <p>${escape(strategy.summary)}</p>
+        <div class="project-grid">${strategy.examples.map(({ title, description }) => `
+          <article class="project"><h3>${escape(title)}</h3><p>${escape(description)}</p></article>`).join('')}
+        </div>
       </section>
-      <section class="section" id="work" aria-labelledby="work-title" data-terminal-step>
-        <p class="command" aria-hidden="true"><span>$</span> ls ./projects</p>
-        <p class="eyebrow">02 / MAD Labs · Projects</p><h2 id="work-title">Semester 1 deliveries</h2>
-        <div class="project-grid">${projects.map((project, index) => `
+      <section class="section progress" id="progress" aria-labelledby="progress-title" data-terminal-step>
+        <p class="command" aria-hidden="true"><span>$</span> cat ./performance.log</p>
+        <h2 id="progress-title">02 / Performance &amp; Achievements</h2>
+        <p class="eyebrow">MAD Labs semester scorecard · ${escape(progress.period)}</p>
+        <p>${escape(progress.summary)}</p>${metrics(progress.counts)}
+        <article class="project-grid">
+          <p class="project-meta">Featured achievement</p>
+          <h3>${escape(achievement.title)}</h3>
+          <p class="measure">${escape(achievement.description)}</p>${achievement.metrics?.length ? metrics(achievement.metrics) : ''}
+          ${achievement.repositories?.map(({ url, label }) => `<p>${httpsLink(url, label)}</p>`).join('') ?? ''}
+        </article>
+        <div class="project-grid" id="work"><h3>Semester 1 deliveries</h3>${projects.map((project, index) => `
           <article class="project">
             <p class="project-meta"><span aria-hidden="true">[${String(index + 1).padStart(2, '0')}] </span>${escape(project.category)}</p>
-            <h3>${escape(project.title)}</h3><p>${escape(project.description ?? '')}</p>
+            <h4>${escape(project.title)}</h4><p>${escape(project.description ?? '')}</p>
             <div class="project-access">${project.access === 'Public' ? httpsLink(project.url, 'Visit project') : 'Internal tool'}</div>
           </article>`).join('')}
         </div>
       </section>
-      <section class="section progress" id="progress" aria-labelledby="progress-title" data-terminal-step>
-        <p class="command" aria-hidden="true"><span>$</span> cat ./impact.log</p>
-        <p class="eyebrow">03 / Impact · ${escape(progress.period)}</p><h2 id="progress-title">MAD Labs semester scorecard</h2><p>${escape(progress.summary)}</p>${metrics(progress.counts)}
+      <section class="section" id="leadership" aria-labelledby="leadership-title" data-terminal-step>
+        <p class="command" aria-hidden="true"><span>$</span> cat ./leadership.log</p>
+        <h2 id="leadership-title">03 / Activities &amp; Leadership</h2>
+        <div class="project-grid">${leadership.map(({ title, description }) => `
+          <article class="project"><h3>${escape(title)}</h3><p>${escape(description)}</p></article>`).join('')}
+        </div>
       </section>
       ${training ? `<section class="section" id="learning" aria-labelledby="learning-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> ls ./certifications</p>
-        <p class="eyebrow">04 / Professional learning</p><h2 id="learning-title">Training &amp; Certifications</h2>
+        <h2 id="learning-title">04 / Professional Development</h2>
+        <p class="eyebrow">Training &amp; Certifications</p>
         <article class="project">
           <p class="project-meta">${escape(training.cohort)}</p>
           <h3>${escape(training.title)}</h3>
@@ -95,6 +112,11 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
           <p class="project-access"><a href="./${encodeURIComponent(training.certificate)}" target="_blank" rel="noopener noreferrer">View certificate (opens in a new tab)</a></p>
         </article>
       </section>` : ''}
+      <section class="section" id="appreciation" aria-labelledby="appreciation-title" data-terminal-step>
+        <p class="command" aria-hidden="true"><span>$</span> cat ./appreciation.log</p>
+        <h2 id="appreciation-title">05 / Appreciation</h2>
+        <p>${escape(appreciation)}</p>
+      </section>
       <div id="terminal-controls" hidden>
         <p id="terminal-status" role="status" aria-atomic="true"></p>
         <p class="command" id="terminal-next-line" hidden><span aria-hidden="true">$</span> <button type="button" id="terminal-next">Next</button></p>

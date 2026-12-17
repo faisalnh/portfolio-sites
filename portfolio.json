@@ -4,6 +4,14 @@
   "headline": "What we delivered in Semester 1",
   "intro": "I took on the Deputy GM role this year while continuing to lead MAD Labs. Here’s what our team delivered in the first semester of 2026–2027.",
   "focus": "As MAD Labs Manager, I’m curious about how digital tools can solve practical problems for our school. As Deputy GM, I’m learning how to lead and support people and build a culture where teams can do their best work.",
+  "strategy": {
+    "summary": "Three examples of how completed Semester 1 work supported school operations and staff. The links to the school’s official vision, mission, objectives, and strategic targets are still to be documented.",
+    "examples": [
+      { "title": "Simpler access to school tools", "description": "CentralDB and MWS Hub gave staff a single point of access and gave MAD Labs apps a shared source of user records." },
+      { "title": "Better support for staff feedback", "description": "ProofPoint gained observation tools in response to feedback about capturing observations during the semester." },
+      { "title": "School communications", "description": "MAD Labs delivered a working beta of the new school website." }
+    ]
+  },
   "achievement": {
     "title": "CentralDB and MWS Hub",
     "description": "CentralDB is the shared user database for all apps developed by MAD Labs. MWS Hub is the single sign-on (SSO) portal where staff can find and access those apps. I was responsible for planning and quality assurance for both.",
@@ -24,6 +32,11 @@
       { "value": "10", "label": "Semester target" }
     ]
   },
+  "leadership": [
+    { "title": "Planning and quality assurance", "description": "I was responsible for planning and quality assurance for CentralDB and MWS Hub. Together, they gave staff one place to find and sign in to MAD Labs apps." },
+    { "title": "Team delivery: school website", "description": "MAD Labs took over the website project and delivered a working beta in three months." },
+    { "title": "Quality improvement: mid-semester feedback", "description": "Following RAPIM feedback, MAD Labs integrated observation tools into ProofPoint to support feedback during the semester." }
+  ],
   "training": {
     "title": "Google for Education Certified Innovator",
     "cohort": "VIA26 · Virtual Innovator Program",
@@ -31,5 +44,6 @@
     "followUp": "The training is followed by a one-year accelerator to help me turn my idea into an education product.",
     "certificate": "google-certified-innovator.png"
   },
+  "appreciation": "No awards or acknowledgments are listed for this semester yet.",
   "archiveUrl": "https://sites.google.com/millennia21.id/fnhs-porto-june-2026/home"
 }

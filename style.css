@@ -74,7 +74,7 @@ body {
 .crt-model { font-size: .69rem; font-weight: 700; letter-spacing: .09em; }
 .crt-vents { width: clamp(1.5rem, 8vw, 5rem); height: .45rem; margin-left: auto; background: repeating-linear-gradient(to right, #494235 0 2px, transparent 2px 5px); }
 .crt-power { flex: 0 0 .48rem; height: .48rem; border-radius: 50%; background: #add69d; box-shadow: 0 0 0 2px #474d38, 0 0 5px 2px #b5e58b88; }
-h1, h2, h3, p { margin: 0; font-size: inherit; overflow-wrap: anywhere; }
+h1, h2, h3, h4, p { margin: 0; font-size: inherit; overflow-wrap: anywhere; }
 a, summary, #terminal-next { color: var(--blue); }
 a, #terminal-next { text-decoration: underline; text-underline-offset: .22em; }
 :is(a, summary, button, .portrait-frame):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
@@ -99,7 +99,7 @@ nav { display: flex; flex-wrap: wrap; gap: 2ch; }
 }
 :is(.feature, .section)::before { margin-bottom: 1lh; }
 
-h1, h2, h3, .eyebrow { color: var(--red); }
+h1, h2, h3, h4, .eyebrow { color: var(--red); }
 .command, .project-meta, .metrics dd { color: var(--green); }
 
 .metrics { margin: 1lh 0 0; }
