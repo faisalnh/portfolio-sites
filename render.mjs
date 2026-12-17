@@ -69,16 +69,14 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
       <section class="section" id="strategy" aria-labelledby="strategy-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> cat ./strategy.md</p>
         <h2 id="strategy-title">01 / Strategic Plan</h2>
-        <p>${escape(strategy.summary)}</p>
-        <div class="project-grid">${strategy.examples.map(({ title, description }) => `
-          <article class="project"><h3>${escape(title)}</h3><p>${escape(description)}</p></article>`).join('')}
-        </div>
+        <p>${escape(strategy.summary)} The semester’s results are in <code>performance.log</code>.</p>
       </section>
       <section class="section progress" id="progress" aria-labelledby="progress-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> cat ./performance.log</p>
         <h2 id="progress-title">02 / Performance &amp; Achievements</h2>
         <p class="eyebrow">MAD Labs semester scorecard · ${escape(progress.period)}</p>
         <p>${escape(progress.summary)}</p>${metrics(progress.counts)}
+        ${progress.appDevelopmentUrl ? `<p>${httpsLink(progress.appDevelopmentUrl, 'MAD Labs on GitHub')}</p>` : ''}
         <article class="project-grid">
           <p class="project-meta">Featured achievement</p>
           <h3>${escape(achievement.title)}</h3>
@@ -96,8 +94,8 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
       <section class="section" id="leadership" aria-labelledby="leadership-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> cat ./leadership.log</p>
         <h2 id="leadership-title">03 / Activities &amp; Leadership</h2>
-        <div class="project-grid">${leadership.map(({ title, description }) => `
-          <article class="project"><h3>${escape(title)}</h3><p>${escape(description)}</p></article>`).join('')}
+        <div class="project-grid">${leadership.map(({ title, description, link }) => `
+          <article class="project"><h3>${escape(title)}</h3><p>${escape(description)}</p>${link ? `<p>${httpsLink(link.url, link.label)}</p>` : ''}</article>`).join('')}
         </div>
       </section>
       ${training ? `<section class="section" id="learning" aria-labelledby="learning-title" data-terminal-step>
