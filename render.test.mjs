@@ -84,6 +84,18 @@ test('links to the Innovator certificate in a new tab without embedding it', asy
   assert.doesNotMatch(html, /<(?:img|iframe)\b[^>]*google-certified-innovator/);
 });
 
+test('features Student Council mentoring alongside MAD Labs achievements', async () => {
+  const html = await render();
+  const performance = html.match(/<section[^>]*id="progress"[\s\S]*?<\/section>/)[0];
+  assert.match(performance, /<h3>CentralDB and MWS Hub<\/h3>/);
+  const council = performance.match(/<h3>Student Council Mentor<\/h3>[\s\S]*?<\/article>/);
+  assert.ok(council, 'expected Student Council mentoring in Performance & Achievements');
+  assert.match(council[0], /My contribution:[\s\S]*<li>Student Council President Election<\/li>/);
+  for (const activity of ['Leadership Camp', 'Heroes Day', 'Charity Week']) {
+    assert.ok(council[0].includes(`target="_blank" rel="noopener noreferrer">${activity} ↗</a>`));
+  }
+});
+
 test('paces output by section length and includes the last character at five seconds', async () => {
   const { charactersAt } = await import('./typing.mjs');
   assert.equal(charactersAt(500, 0), 0);

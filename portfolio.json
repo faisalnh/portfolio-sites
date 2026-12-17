@@ -16,6 +16,15 @@
       { "label": "MWS Hub repository", "url": "https://github.com/MWS-MAD-Labs/mws-hub" }
     ]
   },
+  "studentCouncil": {
+    "contribution": "As Student Council Mentor, I supported the council as students took the lead on elections and school activities this semester.",
+    "activities": [
+      { "label": "Student Council President Election" },
+      { "label": "Leadership Camp", "url": "https://docs.google.com/document/d/1QecuziTCzcer5Cpf3cbx27v1aAhaUnapxrhKXnXlqxM/edit?usp=sharing" },
+      { "label": "Heroes Day", "url": "https://docs.google.com/document/d/1WzGX9sUlVWupg2SosCADrmYXTE-tod_sTm9Ul-prreM/edit?usp=sharing" },
+      { "label": "Charity Week", "url": "https://docs.google.com/document/d/119txqUNYu61Zk59I1rlPxIzHmjeyl3i2X8yQx4XZp3E/edit?tab=t.0" }
+    ]
+  },
   "projects": [
     { "title": "New school website", "category": "Website beta", "access": "Public", "url": "https://beta.millenniaws.sch.id/", "description": "MAD Labs took over the project and delivered a working beta in three months." },
     { "title": "ProofPoint", "category": "Quality improvement · Mid-semester feedback", "access": "Internal", "description": "Following RAPIM feedback, MAD Labs added observation tools to ProofPoint to support mid-semester feedback.", "evidence": { "label": "Open ProofPoint", "url": "https://prof.millenniaws.sch.id/" } }

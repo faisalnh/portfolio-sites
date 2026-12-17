@@ -14,7 +14,7 @@ function metrics(items) {
 }
 
 export function renderPortfolio(content) {
-  const { name, role, headline, intro, focus, strategy, achievement, projects, progress, training, appreciation, archiveUrl, portrait } = content;
+  const { name, role, headline, intro, focus, strategy, achievement, studentCouncil, projects, progress, training, appreciation, archiveUrl, portrait } = content;
   return `<!doctype html>
 <html lang="en" data-theme="terminal">
 <head>
@@ -84,6 +84,12 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
           ${achievement.contribution ? `<p><strong>My contribution:</strong> ${escape(achievement.contribution)}</p>` : ''}
           ${achievement.repositories?.map(({ url, label }) => `<p>${httpsLink(url, label)}</p>`).join('') ?? ''}
         </article>
+        ${studentCouncil ? `<article class="project-grid">
+          <p class="project-meta">Featured achievement</p>
+          <h3>Student Council Mentor</h3>
+          <p><strong>My contribution:</strong> ${escape(studentCouncil.contribution)}</p>
+          <ul>${studentCouncil.activities.map(({ label, url }) => `<li>${httpsLink(url, label) || escape(label)}</li>`).join('')}</ul>
+        </article>` : ''}
         <div class="project-grid" id="work"><h3>Semester 1 deliveries</h3>${projects.map((project, index) => `
           <article class="project">
             <p class="project-meta"><span aria-hidden="true">[${String(index + 1).padStart(2, '0')}] </span>${escape(project.category)}</p>
