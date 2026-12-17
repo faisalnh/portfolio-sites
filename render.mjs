@@ -111,13 +111,19 @@ Loading portfolio ........ OK<span class="boot-cursor">_</span></pre>
           <p>${escape(training.followUp)}</p>
           <p class="project-access"><a href="./${encodeURIComponent(training.certificate)}" target="_blank" rel="noopener noreferrer">View certificate (opens in a new tab)</a></p>
         </article>
+        ${training.project ? `<article class="project">
+          <p class="project-meta">VIA26 follow-up project</p>
+          <h3>${escape(training.project.title)}</h3>
+          <p>${escape(training.project.description)}</p>
+          <p class="project-access">${httpsLink(training.project.repository, 'Kudos repository (GitHub access required)')}</p>
+        </article>` : ''}
       </section>` : ''}
       <section class="section" id="appreciation" aria-labelledby="appreciation-title" data-terminal-step>
         <p class="command" aria-hidden="true"><span>$</span> cat ./appreciation.log</p>
         <h2 id="appreciation-title">05 / Appreciation</h2>
         <p>${escape(appreciation)}</p>
       </section>
-      <div id="terminal-controls" hidden>
+    <div id="terminal-controls" hidden>
         <p id="terminal-status" role="status" aria-atomic="true"></p>
         <p class="command" id="terminal-next-line" hidden><span aria-hidden="true">$</span> <button type="button" id="terminal-next">Next</button></p>
       </div>

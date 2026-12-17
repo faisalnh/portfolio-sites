@@ -41,8 +41,13 @@
     "title": "Google for Education Certified Innovator",
     "cohort": "VIA26 · Virtual Innovator Program",
     "description": "I was accepted into Google’s Virtual Innovator Program (VIA26). The training sessions ran every Wednesday from 8:00 to 10:00 a.m., from 7 October to 11 November 2026.",
-    "followUp": "The training is followed by a one-year accelerator to help me turn my idea into an education product.",
-    "certificate": "google-certified-innovator.png"
+    "followUp": "The training is followed by a one-year accelerator to help me develop Kudos into an education product.",
+    "certificate": "google-certified-innovator.png",
+    "project": {
+      "title": "Kudos",
+      "description": "Kudos is my VIA26 follow-up project. I’m building it to make positive communication between school and home more regular. It helps teachers turn everyday classroom observations into thoughtful notes about a child’s progress and strengths that they can review and share with parents.",
+      "repository": "https://github.com/faisalnh/Kudos"
+    }
   },
   "appreciation": "No awards or acknowledgments are listed for this semester yet.",
   "archiveUrl": "https://sites.google.com/millennia21.id/fnhs-porto-june-2026/home"
